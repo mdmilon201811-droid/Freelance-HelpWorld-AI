@@ -1,28 +1,30 @@
-# Production Readiness Plan — Freelance HelpWorld AI
+# Production Readiness — Freelance HelpWorld AI
 
-Status: DEMO ONLY — not production-ready. Existing browser-only registration, login, sample jobs and advertising requests are not real accounts, listings, or submissions.
+Status: HOSTED AUTHENTICATED BETA — not a fully operational freelance marketplace.
 
-## Production scope
-- Freelancer, client, and advertiser accounts with verified email, secure password reset, MFA/passkeys, session revocation, and server-side role checks.
-- Real project listings, client posting, freelancer proposals, messaging, attachments, moderation, reporting, dispute handling, and admin review.
-- Server-side validation and authorization for every object; users may access only their own private records and permitted public listings.
-- Search/filter/pagination, spam prevention, rate limits, file-type/size scanning, and abuse reporting.
-- Clearly distinguish sample content from verified paid work. No fabricated job offers or earnings claims.
+Freelance HelpWorld AI is served by Central AI Command Center at:
+- App: https://central-ai-command-center.onrender.com/apps/freelance/
+- Shared account: https://central-ai-command-center.onrender.com/account/
 
-## Customer support workflow
-1. Ticket intake from authenticated dashboard and published support email/form.
-2. AI answers only from approved help articles and current account/project APIs.
-3. Ticket categories: login, profile, job post, proposal, messaging, billing, safety, dispute, privacy.
-4. AI escalates payment disputes, fraud, harassment, account takeover, privacy requests, legal complaints, and uncertain cases to a human.
-5. Every ticket has a status, owner, timestamps, conversation history, and audit trail.
+## Implemented in the hosted beta
+- Shared Central account, server-side authentication and PostgreSQL-backed application records.
+- Authenticated beta project board: post jobs, browse open jobs, submit proposals and review applications.
+- Freelancer profile draft builder and project brief intake.
+- Advertising inquiry and support-ticket workflows.
+- Data-changing submissions require a verified Central account.
 
-## Payments and trust
-- Keep payment collection, escrow, commissions, withdrawals, and refunds disabled until a licensed payment provider, business eligibility, KYC/AML duties, tax rules, dispute rules, and accounting are reviewed.
-- Never store card data. Use provider-hosted checkout and signed webhooks with idempotency.
-- Publish fees, cancellation/refund rules, prohibited services, safety rules, and dispute process before accepting paid work.
+## Not yet active or not yet production-complete
+- Escrow, payment collection, commissions, withdrawals and refunds.
+- Verified client/freelancer identity, formal dispute resolution and a complete trust/safety operation.
+- Full messaging and attachment workflows with scanning/moderation.
+- Production-grade moderation, abuse response, service-level support and independent security review.
 
 ## Release gates
-- Replace demo JS auth/state with backend API and persistent database.
-- Add automated tests for registration, verification, login, authorization, job lifecycle, proposals, messaging, moderation, and support.
-- Add audit logs, backups/restore tests, monitoring, rate limits, privacy controls, deletion/export process, and accessibility checks.
-- Independent security review and staged rollout required before real customers or payments.
+- Complete email delivery, password reset, MFA/passkeys, session revocation and recovery testing.
+- Test authorization and workspace isolation for every user-owned object and job/proposal lifecycle.
+- Add moderation, spam/rate controls, reporting, appeal and human dispute workflows.
+- Publish privacy, terms, prohibited-services, fee, cancellation and safety policies.
+- Enable payment features only after business eligibility, provider approval, KYC/AML, tax, dispute and signed-webhook requirements are implemented and reviewed.
+- Complete monitoring, backup/restore drills, accessibility checks and staged beta testing.
+
+Do not fabricate job offers or earnings claims. Never ask users to pay an activation fee to access this beta.
